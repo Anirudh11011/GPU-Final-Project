@@ -1,0 +1,8 @@
+Version,Resources,Time,Speedup
+Serial,1 CPU,0.230182,1.0
+OpenMP,2 threads,0.243756,0.9443
+OpenMP,4 threads,0.235740,0.9764
+OpenMP,8 threads,0.222914,1.0326
+MPI,N/A,N/A,N/A
+CUDA naive,GPU,0.176855,1.3015
+CUDA optimized,GPU,0.174436,1.3196
