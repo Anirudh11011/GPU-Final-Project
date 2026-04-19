@@ -2,84 +2,110 @@
 
 ## 1. Executive Summary
 
-This project implements and evaluates Sobel edge detection for GIF images across multiple compute backends: serial CPU, OpenMP, MPI, CUDA naive, and CUDA optimized. The project goal is to compare performance and scalability while preserving a consistent image-processing workflow.
+This project implements and evaluates two image filters on GIF images:
 
-Based on the current benchmark output, the best-performing implementation is CUDA optimized with a speedup of **1.3196x** over serial for the measured workload. CUDA naive also performs strongly at **1.3015x**, while OpenMP gives modest gains only at higher thread count in this run. MPI support exists in the code and build flow, but benchmark output in the current environment is marked N/A.
+1. Sobel edge detection
+2. Gaussian blur
+
+Each filter is implemented across multiple compute backends:
+
+1. Serial CPU
+2. OpenMP
+3. MPI
+4. CUDA naive
+5. CUDA optimized
+
+The objective is to compare performance and scalability while preserving one consistent end-to-end image-processing workflow.
 
 ## 2. Project Purpose
 
-The core purpose is to build a practical high-performance image-filtering pipeline and compare parallel programming models for the same Sobel workload. The project is organized as an "Image Filtering Project" in all major implementations, and uses a shared timing/reporting strategy to make cross-version comparison straightforward.
+The purpose is to build a practical high-performance image-filtering pipeline and compare parallel programming models on the same workload family. The project extends beyond edge detection and now includes Gaussian blur to provide broader comparative insight.
 
 Primary intent:
 
-1. Build a correct Sobel-based GIF processing pipeline.
+1. Build correct Sobel and Gaussian GIF-processing pipelines.
 2. Implement multiple parallelization strategies.
 3. Measure and compare performance with reproducible scripts.
 4. Analyze whether optimization effort translates into measurable speedup.
 
 ## 3. Objectives and Completion Status
 
-Because a separate proposal document is not present in the repository root, objective mapping is derived from implemented targets, scripts, and benchmark artifacts.
-
-### 3.1 Planned/Intended Objectives (Inferred)
+### 3.1 Planned Objectives
 
 1. Establish serial baseline implementation.
 2. Add shared-memory CPU parallelism (OpenMP).
 3. Add distributed-memory CPU path (MPI).
 4. Add GPU acceleration (CUDA naive).
 5. Add optimized GPU variant (CUDA shared-memory tiling).
-6. Build benchmarking automation and produce tabular results.
+6. Implement Sobel and Gaussian filters consistently in all variants.
+7. Build benchmarking automation and produce tabular results.
 
 ### 3.2 Completed Objectives
 
-1. Serial implementation completed in src/serial_sobel.c.
-2. OpenMP implementation completed in src/omp_sobel.c.
-3. MPI implementation completed in src/mpi_sobel.c.
-4. CUDA naive implementation completed in src/cuda_sobel_naive.cu.
-5. CUDA optimized implementation completed in src/cuda_sobel_opt.cu.
-6. Unified build targets completed in Makefile.
-7. Automated benchmark table generation completed in run_benchmarks.sh.
-8. Result artifact produced in images/results_table.csv.
+1. Sobel implementations completed in:
+	- src/serial_sobel.c
+	- src/omp_sobel.c
+	- src/mpi_sobel.c
+	- src/cuda_sobel_naive.cu
+	- src/cuda_sobel_opt.cu
+2. Gaussian implementations completed in:
+	- src/serial_gaussian.c
+	- src/omp_gaussian.c
+	- src/mpi_gaussian.c
+	- src/cuda_gaussian_naive.cu
+	- src/cuda_gaussian_opt.cu
+3. Unified build targets completed in Makefile.
+4. Automated benchmark generation completed in run_benchmarks.sh.
+5. Result artifacts generated in:
+	- images/results_table_sobel.csv
+	- images/results_table_gaussian.csv
+	- images/results_table_combined.csv
 
 ## 4. System Architecture
 
-## 4.1 High-Level Data Flow
+### 4.1 High-Level Data Flow
 
-For each run, the pipeline follows this sequence:
+For each run, the pipeline is:
 
 1. Load GIF and decode frames/pixels.
 2. Convert image data to grayscale.
-3. Apply Sobel edge detection.
+3. Apply selected filter (Sobel or Gaussian).
 4. Reconstruct and export output GIF.
 5. Emit timing metrics per stage and total runtime.
 
-The timing labels emitted are:
+Timing labels emitted:
 
 - L: Load
 - G: Gray
-- S: Sobel
+- S: Sobel stage time (Sobel binaries)
+- B: Gaussian stage time (Gaussian binaries)
 - E: Export
 - T: Total
 
-## 4.2 Component Structure
+### 4.2 Component Structure
 
-### Core processing variants
+Core processing variants:
 
-- src/serial_sobel.c: single-thread CPU baseline.
-- src/omp_sobel.c: CPU shared-memory parallelism.
-- src/mpi_sobel.c: CPU distributed process parallelism.
-- src/cuda_sobel_naive.cu: GPU Sobel with straightforward global-memory access.
-- src/cuda_sobel_opt.cu: GPU Sobel with shared-memory tile optimization.
+- src/serial_sobel.c
+- src/omp_sobel.c
+- src/mpi_sobel.c
+- src/cuda_sobel_naive.cu
+- src/cuda_sobel_opt.cu
+- src/serial_gaussian.c
+- src/omp_gaussian.c
+- src/mpi_gaussian.c
+- src/cuda_gaussian_naive.cu
+- src/cuda_gaussian_opt.cu
 
-### GIF support and utilities
+GIF support and utilities are provided by the shared GIF sources in src and headers in include.
 
-GIF parsing/writing is handled through sources and headers in src and include, integrated into all binaries through Makefile source lists.
+Build and orchestration:
 
-### Build and orchestration
-
-- Makefile: compilation and target orchestration.
-- run_benchmarks.sh: compile, execute each variant, compute speedups, write CSV.
-- run_test.sh, run_one_image_gif.sh, run_multi_images_gifs.sh: additional batch execution helpers.
+- Makefile
+- run_benchmarks.sh
+- run_test.sh
+- run_one_image_gif.sh
+- run_multi_images_gifs.sh
 
 ## 5. Technical Stack
 
@@ -87,9 +113,9 @@ GIF parsing/writing is handled through sources and headers in src and include, i
 
 - C
 - CUDA C/C++
-- Bash (automation scripts)
+- Bash
 
-### 5.2 Parallel/Compute Frameworks
+### 5.2 Parallel Frameworks
 
 - OpenMP
 - MPI
@@ -109,24 +135,27 @@ GIF parsing/writing is handled through sources and headers in src and include, i
 
 ## 6. Build and Run
 
-## 6.1 Build Commands
+### 6.1 Build Commands
 
 ```bash
 make
 ```
-Builds serial, OpenMP, CUDA naive, CUDA optimized.
+
+Builds Sobel and Gaussian serial, OpenMP, CUDA naive, CUDA optimized binaries.
 
 ```bash
 make all_with_mpi
 ```
-Builds all above plus MPI target (requires MPI toolchain).
+
+Builds all above plus MPI targets (requires MPI toolchain).
 
 ```bash
 make clean
 ```
+
 Removes generated binaries.
 
-## 6.2 Benchmark Command
+### 6.2 Benchmark Command
 
 ```bash
 ./run_benchmarks.sh images/original/<input>.gif
@@ -135,123 +164,139 @@ Removes generated binaries.
 This command:
 
 1. Builds required targets.
-2. Runs serial baseline and captures total runtime (T).
-3. Runs OpenMP with 2, 4, 8 threads.
-4. Runs MPI when available.
-5. Runs CUDA naive and CUDA optimized.
-6. Computes speedup as serial_time / variant_time.
-7. Writes output table to images/results_table.csv.
+2. Runs Sobel and Gaussian serial baselines.
+3. Runs OpenMP with 2, 4, and 8 threads for both filters.
+4. Runs MPI for both filters when available.
+5. Runs CUDA naive and CUDA optimized for both filters.
+6. Computes speedup as serial_time/filter_variant_time (per filter baseline).
+7. Writes output tables to:
+	- images/results_table_sobel.csv
+	- images/results_table_gaussian.csv
+	- images/results_table_combined.csv
 
 ## 7. Benchmark Methodology
 
-## 7.1 Measurement Strategy
+### 7.1 Measurement Strategy
 
-The project collects stage-level metrics from standard output for every binary. Benchmark aggregation script extracts total runtime (T) for speedup comparisons.
+The benchmark script extracts total runtime T from each binary output.
 
 Speedup equation:
 
 $$
-\text{Speedup} = \frac{T_{\text{serial}}}{T_{\text{variant}}}
+Speedup = T_{serial} / T_{variant}
 $$
 
-## 7.2 Workload Inputs
+### 7.2 Workload Inputs
 
-Inputs are GIF files from images/original. Helper scripts include curated subsets and full-folder loops for broader testing.
+Inputs are GIF files from images/original.
 
-## 7.3 Fairness Considerations
+### 7.3 Fairness Considerations
 
-1. Same input image path used across variants in benchmark script.
-2. Same output pipeline intent for all variants.
-3. Uniform speedup reference against serial baseline.
+1. Same input image path across variants.
+2. Same output workflow intent for all variants.
+3. Speedup calculated against each filter's own serial baseline.
 
 ## 8. Results
 
-The current benchmark table in images/results_table.csv reports:
+The current benchmark snapshot for input images/original/200_s.gif is:
+
+### 8.1 Sobel (images/results_table_sobel.csv)
 
 | Version | Resources | Time | Speedup |
 |---|---|---:|---:|
-| Serial | 1 CPU | 0.230182 | 1.0000 |
-| OpenMP | 2 threads | 0.243756 | 0.9443 |
-| OpenMP | 4 threads | 0.235740 | 0.9764 |
-| OpenMP | 8 threads | 0.222914 | 1.0326 |
+| Serial | 1 CPU | 0.005085 | 1.0000 |
+| OpenMP | 2 threads | 0.004927 | 1.0321 |
+| OpenMP | 4 threads | 0.004711 | 1.0794 |
+| OpenMP | 8 threads | 0.004705 | 1.0808 |
 | MPI | N/A | N/A | N/A |
-| CUDA naive | GPU | 0.176855 | 1.3015 |
-| CUDA optimized | GPU | 0.174436 | 1.3196 |
+| CUDA naive | GPU | 0.129969 | 0.0391 |
+| CUDA optimized | GPU | 0.106763 | 0.0476 |
+
+### 8.2 Gaussian (images/results_table_gaussian.csv)
+
+| Version | Resources | Time | Speedup |
+|---|---|---:|---:|
+| Serial | 1 CPU | 0.024930 | 1.0000 |
+| OpenMP | 2 threads | 0.024532 | 1.0162 |
+| OpenMP | 4 threads | 0.021598 | 1.1543 |
+| OpenMP | 8 threads | 0.024220 | 1.0293 |
+| MPI | N/A | N/A | N/A |
+| CUDA naive | GPU | 0.125661 | 0.1984 |
+| CUDA optimized | GPU | 0.092825 | 0.2686 |
+
+### 8.3 Combined
+
+The combined file images/results_table_combined.csv includes both Sobel and Gaussian entries for side-by-side visualization.
 
 ## 9. Result Interpretation
 
-## 9.1 Performance Highlights
+### 9.1 Highlights
 
-1. Best observed implementation is CUDA optimized (1.3196x).
-2. CUDA naive is close behind (1.3015x).
-3. OpenMP gains are limited in this measured run, with only slight improvement at 8 threads.
-4. MPI benchmark numbers are unavailable in current environment output.
+1. Sobel best measured entry in this run: OpenMP 8 threads (1.0808x).
+2. Gaussian best measured entry in this run: OpenMP 4 threads (1.1543x).
+3. MPI entries are unavailable in current environment output.
 
-## 9.2 What This Indicates
+### 9.2 Observations
 
-1. GPU offload is beneficial for this workload in current setup.
-2. Shared-memory CUDA optimization yields measurable but modest improvement over naive GPU kernel.
-3. CPU parallel scaling via OpenMP may be constrained by overhead, memory behavior, or workload granularity.
+1. Best backend depends on filter and workload size.
+2. CUDA is not always faster for small images due to transfer and launch overhead.
+3. OpenMP scaling is non-linear and thread-count sensitive.
 
-## 10. Architecture and Implementation Notes by Variant
+## 10. Implementation Notes by Variant
 
-## 10.1 Serial
+### 10.1 Serial
 
-Serial code provides the baseline correctness and timing reference.
+Provides correctness baseline and timing reference for both filters.
 
-## 10.2 OpenMP
+### 10.2 OpenMP
 
-OpenMP parallelizes Sobel loop regions using pragma directives with static scheduling over collapsed loop dimensions.
+Parallelizes filter loops with pragma directives and static scheduling.
 
-## 10.3 MPI
+### 10.3 MPI
 
-MPI implementation uses rank-based row distribution for processing and root-driven output behavior.
+Uses rank-based row distribution and root-side gathering/output behavior for both filters.
 
-## 10.4 CUDA Naive
+### 10.4 CUDA Naive
 
-The naive CUDA path transfers grayscale data to device memory, runs a straightforward Sobel kernel, and copies output back to host.
+Transfers grayscale data to device, runs straightforward Sobel/Gaussian kernel, and copies back.
 
-## 10.5 CUDA Optimized
+### 10.5 CUDA Optimized
 
-The optimized CUDA path introduces shared-memory tiling (18x18 tile for 16x16 block with halo) to reduce redundant global-memory accesses.
+Uses shared-memory tiling (18x18 tile for 16x16 block with halo) to reduce redundant global-memory accesses.
 
 ## 11. What the Project Achieved
 
-1. Delivered a complete multi-backend Sobel framework.
-2. Produced a reproducible benchmark pipeline and result table.
-3. Demonstrated practical GPU acceleration over serial baseline.
+1. Delivered complete multi-backend Sobel and Gaussian frameworks.
+2. Produced reproducible benchmark automation and result tables.
+3. Enabled filter-level and backend-level performance comparison.
 4. Implemented both baseline and optimized GPU kernels for comparative study.
-5. Preserved a consistent workflow and metric output format across implementations.
+5. Preserved a consistent workflow and metric format across implementations.
 
 ## 12. Limitations
 
-1. No standalone proposal document found in repository for exact requirement traceability.
-2. Current benchmark output includes only one concrete result table snapshot.
-3. MPI entries are unavailable in current benchmark record.
-4. Scaling analysis is limited without repeated trials and statistical summaries.
-5. README currently contains minimal project documentation.
+1. MPI toolchain not available in current benchmark environment.
+2. Results shown are a single-run snapshot.
+3. Statistical robustness requires repeated trials.
+4. Small-image workloads can underrepresent GPU advantages.
 
 ## 13. Recommended Next Steps
 
-1. Add proposal file to repository and map each requirement explicitly to implementation and result evidence.
-2. Run repeated benchmarks per image and report mean, median, standard deviation.
-3. Produce per-stage comparative charts (L/G/S/E/T) across variants.
-4. Add MPI-enabled environment results and communication-overhead analysis.
-5. Extend documentation in README with architecture diagram and reproducibility section.
-6. Explore deeper CUDA tuning (occupancy, block-size sweep, transfer overlap) and OpenMP scheduling/affinity tuning.
+1. Add repeated benchmark runs and report mean/median/standard deviation.
+2. Add larger images and multi-image batches for scaling analysis.
+3. Add MPI-enabled benchmark environment and communication-overhead analysis.
+4. Produce per-stage comparative plots (L/G/S/B/E/T as applicable).
+5. Continue CUDA tuning (block sweep, overlap, occupancy) and OpenMP tuning.
 
 ## 14. Reproducibility and Evidence Index
 
 - Build configuration: Makefile
 - Benchmark automation: run_benchmarks.sh
-- Result table: images/results_table.csv
-- Serial implementation: src/serial_sobel.c
-- OpenMP implementation: src/omp_sobel.c
-- MPI implementation: src/mpi_sobel.c
-- CUDA naive implementation: src/cuda_sobel_naive.cu
-- CUDA optimized implementation: src/cuda_sobel_opt.cu
-- Batch test scripts: run_test.sh, run_one_image_gif.sh, run_multi_images_gifs.sh
+- Sobel results: images/results_table_sobel.csv
+- Gaussian results: images/results_table_gaussian.csv
+- Combined results: images/results_table_combined.csv
+- Sobel implementations: src/*sobel*
+- Gaussian implementations: src/*gaussian*
 
 ## 15. Conclusion
 
-This project successfully achieves its core technical aim: implementing and comparing multiple parallel Sobel edge-detection approaches on GIF images under a unified benchmark flow. The measured results validate that GPU variants outperform serial in the tested scenario, with CUDA optimized reaching the top result in the current table. The strongest next improvement is a more formal experimental report structure (proposal traceability, repeated trials, and statistical analysis) to strengthen performance claims and scalability conclusions.
+The project now provides a complete comparative framework for Sobel edge detection and Gaussian blur across serial, OpenMP, MPI, CUDA naive, and CUDA optimized backends. The benchmark flow is automated and reproducible, and current results show that the best-performing approach depends on filter characteristics and workload size. The next major improvement is stronger experimental methodology through repeated runs, expanded workloads, and statistical reporting.

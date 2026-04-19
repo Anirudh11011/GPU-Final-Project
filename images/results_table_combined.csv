@@ -1,0 +1,13 @@
+Filter,Version,Resources,Time,Speedup
+Sobel,Serial,1 CPU,0.005085,1.0
+Sobel,OpenMP,2 threads,0.004927,1.0321
+Sobel,OpenMP,4 threads,0.004711,1.0794
+Sobel,OpenMP,8 threads,0.004705,1.0808
+Sobel,CUDA naive,GPU,0.129969,0.0391
+Sobel,CUDA optimized,GPU,0.106763,0.0476
+Gaussian,Serial,1 CPU,0.024930,1.0
+Gaussian,OpenMP,2 threads,0.024532,1.0162
+Gaussian,OpenMP,4 threads,0.021598,1.1543
+Gaussian,OpenMP,8 threads,0.024220,1.0293
+Gaussian,CUDA naive,GPU,0.125661,0.1984
+Gaussian,CUDA optimized,GPU,0.092825,0.2686
