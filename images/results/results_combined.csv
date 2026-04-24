@@ -1,0 +1,57 @@
+Filter,Approach,Sample,Input,Version,Resources,Time,Speedup
+Sobel,End-to-End,Small,images/original/200_s.gif,Serial,1 CPU,0.004965,1.0000
+Sobel,Compute-Only,Small,images/original/200_s.gif,Serial,1 CPU,0.001380,1.0000
+Sobel,End-to-End,Small,images/original/200_s.gif,OpenMP,2 threads,0.004862,1.0212
+Sobel,Compute-Only,Small,images/original/200_s.gif,OpenMP,2 threads,0.001307,1.0559
+Sobel,End-to-End,Small,images/original/200_s.gif,OpenMP,4 threads,0.004797,1.0350
+Sobel,Compute-Only,Small,images/original/200_s.gif,OpenMP,4 threads,0.001172,1.1775
+Sobel,End-to-End,Small,images/original/200_s.gif,OpenMP,8 threads,0.004593,1.0810
+Sobel,Compute-Only,Small,images/original/200_s.gif,OpenMP,8 threads,0.001078,1.2801
+Sobel,End-to-End,Small,images/original/200_s.gif,MPI,N/A,N/A,N/A
+Sobel,Compute-Only,Small,images/original/200_s.gif,MPI,N/A,N/A,N/A
+Sobel,End-to-End,Small,images/original/200_s.gif,CUDA naive,GPU,0.109244,0.0454
+Sobel,Compute-Only,Small,images/original/200_s.gif,CUDA naive,GPU,0.106682,0.0129
+Sobel,End-to-End,Small,images/original/200_s.gif,CUDA optimized,GPU,0.089571,0.0554
+Sobel,Compute-Only,Small,images/original/200_s.gif,CUDA optimized,GPU,0.087293,0.0158
+Gaussian,End-to-End,Small,images/original/200_s.gif,Serial,1 CPU,0.027928,1.0000
+Gaussian,Compute-Only,Small,images/original/200_s.gif,Serial,1 CPU,0.001108,1.0000
+Gaussian,End-to-End,Small,images/original/200_s.gif,OpenMP,2 threads,0.022722,1.2291
+Gaussian,Compute-Only,Small,images/original/200_s.gif,OpenMP,2 threads,0.001292,0.8576
+Gaussian,End-to-End,Small,images/original/200_s.gif,OpenMP,4 threads,0.021411,1.3044
+Gaussian,Compute-Only,Small,images/original/200_s.gif,OpenMP,4 threads,0.000916,1.2096
+Gaussian,End-to-End,Small,images/original/200_s.gif,OpenMP,8 threads,0.024765,1.1277
+Gaussian,Compute-Only,Small,images/original/200_s.gif,OpenMP,8 threads,0.000960,1.1542
+Gaussian,End-to-End,Small,images/original/200_s.gif,MPI,N/A,N/A,N/A
+Gaussian,Compute-Only,Small,images/original/200_s.gif,MPI,N/A,N/A,N/A
+Gaussian,End-to-End,Small,images/original/200_s.gif,CUDA naive,GPU,0.107622,0.2595
+Gaussian,Compute-Only,Small,images/original/200_s.gif,CUDA naive,GPU,0.098159,0.0113
+Gaussian,End-to-End,Small,images/original/200_s.gif,CUDA optimized,GPU,0.103995,0.2686
+Gaussian,Compute-Only,Small,images/original/200_s.gif,CUDA optimized,GPU,0.093611,0.0118
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,Serial,1 CPU,2.906897,1.0000
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,Serial,1 CPU,0.145766,1.0000
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,2 threads,2.950496,0.9852
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,2 threads,0.186618,0.7811
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,4 threads,2.861064,1.0160
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,4 threads,0.107359,1.3577
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,8 threads,2.847898,1.0207
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,8 threads,0.084597,1.7231
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,MPI,N/A,N/A,N/A
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,MPI,N/A,N/A,N/A
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,CUDA naive,GPU,0.858395,3.3864
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,CUDA naive,GPU,0.149341,0.9761
+Sobel,End-to-End,Large,images/original/Mandelbrot-large.gif,CUDA optimized,GPU,0.852506,3.4098
+Sobel,Compute-Only,Large,images/original/Mandelbrot-large.gif,CUDA optimized,GPU,0.145286,1.0033
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,Serial,1 CPU,3.776870,1.0000
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,Serial,1 CPU,0.128979,1.0000
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,2 threads,3.831747,0.9857
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,2 threads,0.144777,0.8909
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,4 threads,3.792528,0.9959
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,4 threads,0.097165,1.3274
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,OpenMP,8 threads,3.739813,1.0099
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,OpenMP,8 threads,0.070272,1.8354
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,MPI,N/A,N/A,N/A
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,MPI,N/A,N/A,N/A
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,CUDA naive,GPU,3.811329,0.9910
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,CUDA naive,GPU,0.149128,0.8649
+Gaussian,End-to-End,Large,images/original/Mandelbrot-large.gif,CUDA optimized,GPU,3.783583,0.9982
+Gaussian,Compute-Only,Large,images/original/Mandelbrot-large.gif,CUDA optimized,GPU,0.143695,0.8976

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700">
+<rect width="100%" height="100%" fill="#FCFCFD"/>
+<text x="90" y="40" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#121417">Sobel - Compute-Only Speedup</text>
+<text x="90" y="68" font-family="Arial, sans-serif" font-size="17" fill="#4A5568">Speedup relative to serial baseline (higher is better)</text>
+<line x1="90" y1="560" x2="1150" y2="560" stroke="#3B4252" stroke-width="2"/>
+<line x1="90" y1="95" x2="90" y2="560" stroke="#3B4252" stroke-width="2"/>
+<line x1="90" y1="560.00" x2="1150" y2="560.00" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="565.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">0.0x</text>
+<line x1="90" y1="482.50" x2="1150" y2="482.50" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="487.50" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">0.3x</text>
+<line x1="90" y1="405.00" x2="1150" y2="405.00" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="410.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">0.7x</text>
+<line x1="90" y1="327.50" x2="1150" y2="327.50" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="332.50" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">1.0x</text>
+<line x1="90" y1="250.00" x2="1150" y2="250.00" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="255.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">1.3x</text>
+<line x1="90" y1="172.50" x2="1150" y2="172.50" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="177.50" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">1.7x</text>
+<line x1="90" y1="95.00" x2="1150" y2="95.00" stroke="#E2E8F0" stroke-width="1"/>
+<text x="78" y="100.00" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">2.0x</text>
+<line x1="90" y1="325.34" x2="1150" y2="325.34" stroke="#7A7A7A" stroke-dasharray="6,6" stroke-width="1.5"/>
+<text x="1145" y="317.34" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#666">1.0x baseline</text>
+<text x="325.00" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1A202C">Small</text>
+<rect x="90.00" y="325.34" width="102.50" height="234.66" fill="#4C566A" rx="4"/>
+<text x="141.25" y="317.34" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">1.00x</text>
+<text x="141.25" y="632" text-anchor="end" transform="rotate(-35 141.25 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">Serial</text>
+<rect x="212.50" y="259.61" width="102.50" height="300.39" fill="#2E86AB" rx="4"/>
+<text x="263.75" y="251.61" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">1.28x</text>
+<text x="263.75" y="632" text-anchor="end" transform="rotate(-35 263.75 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">OpenMP</text>
+<rect x="335.00" y="556.97" width="102.50" height="3.03" fill="#F18F01" rx="4"/>
+<text x="386.25" y="548.97" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">0.01x</text>
+<text x="386.25" y="632" text-anchor="end" transform="rotate(-35 386.25 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">CUDA naive</text>
+<rect x="457.50" y="556.29" width="102.50" height="3.71" fill="#C73E1D" rx="4"/>
+<text x="508.75" y="548.29" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">0.02x</text>
+<text x="508.75" y="632" text-anchor="end" transform="rotate(-35 508.75 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">CUDA optimized</text>
+<text x="915.00" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1A202C">Large</text>
+<rect x="680.00" y="325.34" width="102.50" height="234.66" fill="#4C566A" rx="4"/>
+<text x="731.25" y="317.34" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">1.00x</text>
+<text x="731.25" y="632" text-anchor="end" transform="rotate(-35 731.25 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">Serial</text>
+<rect x="802.50" y="155.65" width="102.50" height="404.35" fill="#2E86AB" rx="4"/>
+<text x="853.75" y="147.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">1.72x</text>
+<text x="853.75" y="632" text-anchor="end" transform="rotate(-35 853.75 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">OpenMP</text>
+<rect x="925.00" y="330.95" width="102.50" height="229.05" fill="#F18F01" rx="4"/>
+<text x="976.25" y="322.95" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">0.98x</text>
+<text x="976.25" y="632" text-anchor="end" transform="rotate(-35 976.25 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">CUDA naive</text>
+<rect x="1047.50" y="324.56" width="102.50" height="235.44" fill="#C73E1D" rx="4"/>
+<text x="1098.75" y="316.56" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#222">1.00x</text>
+<text x="1098.75" y="632" text-anchor="end" transform="rotate(-35 1098.75 632)" font-family="Arial, sans-serif" font-size="12" fill="#4A5568">CUDA optimized</text>
+<rect x="810" y="28" width="14" height="14" fill="#4C566A" rx="2"/>
+<text x="829" y="40" font-family="Arial, sans-serif" font-size="12" fill="#2D3748">Serial</text>
+<rect x="894" y="28" width="14" height="14" fill="#2E86AB" rx="2"/>
+<text x="913" y="40" font-family="Arial, sans-serif" font-size="12" fill="#2D3748">OpenMP</text>
+<rect x="978" y="28" width="14" height="14" fill="#F18F01" rx="2"/>
+<text x="997" y="40" font-family="Arial, sans-serif" font-size="12" fill="#2D3748">CUDA naive</text>
+<rect x="1062" y="28" width="14" height="14" fill="#C73E1D" rx="2"/>
+<text x="1081" y="40" font-family="Arial, sans-serif" font-size="12" fill="#2D3748">CUDA optimized</text>
+</svg>

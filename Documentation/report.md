@@ -57,9 +57,11 @@ Primary intent:
 3. Unified build targets completed in Makefile.
 4. Automated benchmark generation completed in run_benchmarks.sh.
 5. Result artifacts generated in:
-	- images/results_table_sobel.csv
-	- images/results_table_gaussian.csv
-	- images/results_table_combined.csv
+	- images/results/results_sobel_end_to_end.csv
+	- images/results/results_sobel_compute_stage.csv
+	- images/results/results_gaussian_end_to_end.csv
+	- images/results/results_gaussian_compute_stage.csv
+	- images/results/results_combined.csv
 
 ## 4. System Architecture
 
@@ -158,89 +160,155 @@ Removes generated binaries.
 ### 6.2 Benchmark Command
 
 ```bash
-./run_benchmarks.sh images/original/<input>.gif
+./run_benchmarks.sh [small_input.gif] [large_input.gif]
 ```
 
-This command:
+If no arguments are provided, defaults are:
+
+1. Small sample: images/original/200_s.gif
+2. Large sample: images/original/Mandelbrot-large.gif
+
+This command now:
 
 1. Builds required targets.
 2. Runs Sobel and Gaussian serial baselines.
 3. Runs OpenMP with 2, 4, and 8 threads for both filters.
 4. Runs MPI for both filters when available.
 5. Runs CUDA naive and CUDA optimized for both filters.
-6. Computes speedup as serial_time/filter_variant_time (per filter baseline).
-7. Writes output tables to:
-	- images/results_table_sobel.csv
-	- images/results_table_gaussian.csv
-	- images/results_table_combined.csv
+6. Collects two timing approaches per run:
+	- End-to-End: T
+	- Compute-Only: S (Sobel) or B (Gaussian)
+7. Splits results by workload class:
+	- Small sample
+	- Large sample
+8. Writes output tables to:
+	- images/results/results_sobel_end_to_end.csv
+	- images/results/results_sobel_compute_stage.csv
+	- images/results/results_gaussian_end_to_end.csv
+	- images/results/results_gaussian_compute_stage.csv
+	- images/results/results_combined.csv
 
 ## 7. Benchmark Methodology
 
 ### 7.1 Measurement Strategy
 
-The benchmark script extracts total runtime T from each binary output.
+The benchmark script now extracts both total and compute-stage timings from each binary output:
 
-Speedup equation:
+1. End-to-End approach:
+	- Uses T
+2. Compute-Only approach:
+	- Sobel uses S
+	- Gaussian uses B
+
+Speedup equation (used for both approaches with the corresponding metric):
 
 $$
-Speedup = T_{serial} / T_{variant}
+Speedup = Metric_{serial} / Metric_{variant}
 $$
 
 ### 7.2 Workload Inputs
 
 Inputs are GIF files from images/original.
 
+For this benchmark snapshot:
+
+1. Small sample: images/original/200_s.gif
+2. Large sample: images/original/Mandelbrot-large.gif
+
 ### 7.3 Fairness Considerations
 
-1. Same input image path across variants.
+1. Same input per sample class across variants.
 2. Same output workflow intent for all variants.
 3. Speedup calculated against each filter's own serial baseline.
+4. End-to-End and Compute-Only are reported separately to avoid mixed interpretation.
 
 ## 8. Results
 
-The current benchmark snapshot for input images/original/200_s.gif is:
+The current benchmark snapshot is split into Small and Large samples and reported with two approaches.
 
-### 8.1 Sobel (images/results_table_sobel.csv)
+### 8.1 Sobel End-to-End (T)
 
-| Version | Resources | Time | Speedup |
-|---|---|---:|---:|
-| Serial | 1 CPU | 0.005085 | 1.0000 |
-| OpenMP | 2 threads | 0.004927 | 1.0321 |
-| OpenMP | 4 threads | 0.004711 | 1.0794 |
-| OpenMP | 8 threads | 0.004705 | 1.0808 |
-| MPI | N/A | N/A | N/A |
-| CUDA naive | GPU | 0.129969 | 0.0391 |
-| CUDA optimized | GPU | 0.106763 | 0.0476 |
+Source: images/results/results_sobel_end_to_end.csv
 
-### 8.2 Gaussian (images/results_table_gaussian.csv)
+| Sample | Version | Resources | Time | Speedup |
+|---|---|---|---:|---:|
+| Small | Serial | 1 CPU | 0.004965 | 1.0000 |
+| Small | OpenMP | 8 threads | 0.004593 | 1.0810 |
+| Small | CUDA optimized | GPU | 0.089571 | 0.0554 |
+| Large | Serial | 1 CPU | 2.906897 | 1.0000 |
+| Large | OpenMP | 8 threads | 2.847898 | 1.0207 |
+| Large | CUDA optimized | GPU | 0.852506 | 3.4098 |
 
-| Version | Resources | Time | Speedup |
-|---|---|---:|---:|
-| Serial | 1 CPU | 0.024930 | 1.0000 |
-| OpenMP | 2 threads | 0.024532 | 1.0162 |
-| OpenMP | 4 threads | 0.021598 | 1.1543 |
-| OpenMP | 8 threads | 0.024220 | 1.0293 |
-| MPI | N/A | N/A | N/A |
-| CUDA naive | GPU | 0.125661 | 0.1984 |
-| CUDA optimized | GPU | 0.092825 | 0.2686 |
+### 8.2 Sobel Compute-Only (S)
 
-### 8.3 Combined
+Source: images/results/results_sobel_compute_stage.csv
 
-The combined file images/results_table_combined.csv includes both Sobel and Gaussian entries for side-by-side visualization.
+| Sample | Version | Resources | Time | Speedup |
+|---|---|---|---:|---:|
+| Small | Serial | 1 CPU | 0.001380 | 1.0000 |
+| Small | OpenMP | 8 threads | 0.001078 | 1.2801 |
+| Small | CUDA optimized | GPU | 0.087293 | 0.0158 |
+| Large | Serial | 1 CPU | 0.145766 | 1.0000 |
+| Large | OpenMP | 8 threads | 0.084597 | 1.7231 |
+| Large | CUDA optimized | GPU | 0.145286 | 1.0033 |
+
+### 8.3 Gaussian End-to-End (T)
+
+Source: images/results/results_gaussian_end_to_end.csv
+
+| Sample | Version | Resources | Time | Speedup |
+|---|---|---|---:|---:|
+| Small | Serial | 1 CPU | 0.027928 | 1.0000 |
+| Small | OpenMP | 4 threads | 0.021411 | 1.3044 |
+| Small | CUDA optimized | GPU | 0.103995 | 0.2686 |
+| Large | Serial | 1 CPU | 3.776870 | 1.0000 |
+| Large | OpenMP | 8 threads | 3.739813 | 1.0099 |
+| Large | CUDA optimized | GPU | 3.783583 | 0.9982 |
+
+### 8.4 Gaussian Compute-Only (B)
+
+Source: images/results/results_gaussian_compute_stage.csv
+
+| Sample | Version | Resources | Time | Speedup |
+|---|---|---|---:|---:|
+| Small | Serial | 1 CPU | 0.001108 | 1.0000 |
+| Small | OpenMP | 4 threads | 0.000916 | 1.2096 |
+| Small | CUDA optimized | GPU | 0.093611 | 0.0118 |
+| Large | Serial | 1 CPU | 0.128979 | 1.0000 |
+| Large | OpenMP | 8 threads | 0.070272 | 1.8354 |
+| Large | CUDA optimized | GPU | 0.143695 | 0.8976 |
+
+### 8.5 Combined View
+
+images/results/results_combined.csv contains all rows in one file with columns:
+
+1. Filter
+2. Approach
+3. Sample
+4. Input
+5. Version
+6. Resources
+7. Time
+8. Speedup
 
 ## 9. Result Interpretation
 
-### 9.1 Highlights
+### 9.1 CPU Better Than GPU Cases
 
-1. Sobel best measured entry in this run: OpenMP 8 threads (1.0808x).
-2. Gaussian best measured entry in this run: OpenMP 4 threads (1.1543x).
-3. MPI entries are unavailable in current environment output.
+1. Small sample (200_s.gif): CPU/OpenMP is clearly faster than CUDA for both Sobel and Gaussian in both approaches.
+2. Large sample Gaussian: CUDA optimized is close to serial in End-to-End (0.9982x) but still below CPU/OpenMP.
+3. Compute-only Gaussian and Sobel remain OpenMP-favorable in this snapshot.
 
-### 9.2 Observations
+### 9.2 GPU Better Than CPU Cases
 
-1. Best backend depends on filter and workload size.
-2. CUDA is not always faster for small images due to transfer and launch overhead.
-3. OpenMP scaling is non-linear and thread-count sensitive.
+1. Large sample Sobel End-to-End: CUDA optimized achieves 3.4098x speedup over serial and outperforms OpenMP.
+2. Large sample Sobel End-to-End also shows CUDA naive > 3x speedup, indicating strong GPU benefit at larger workload.
+
+### 9.3 Main Takeaways
+
+1. Small workloads favor CPU because fixed GPU overhead dominates.
+2. Larger workloads can flip the outcome in favor of GPU, demonstrated by Sobel End-to-End.
+3. Reporting both End-to-End and Compute-Only is necessary to explain where acceleration is realized.
 
 ## 10. Implementation Notes by Variant
 
@@ -276,27 +344,68 @@ Uses shared-memory tiling (18x18 tile for 16x16 block with halo) to reduce redun
 
 1. MPI toolchain not available in current benchmark environment.
 2. Results shown are a single-run snapshot.
-3. Statistical robustness requires repeated trials.
-4. Small-image workloads can underrepresent GPU advantages.
+3. Statistical robustness requires repeated trials (mean/median/stddev).
+4. CUDA Gaussian path remains under-optimized in this dataset snapshot.
 
 ## 13. Recommended Next Steps
 
 1. Add repeated benchmark runs and report mean/median/standard deviation.
-2. Add larger images and multi-image batches for scaling analysis.
+2. Add more large inputs (for example giphy-3.gif and TimelyHugeGnu.gif) to validate crossover behavior.
 3. Add MPI-enabled benchmark environment and communication-overhead analysis.
-4. Produce per-stage comparative plots (L/G/S/B/E/T as applicable).
-5. Continue CUDA tuning (block sweep, overlap, occupancy) and OpenMP tuning.
+4. Produce per-stage comparative plots for both approaches.
+5. Continue CUDA tuning for Gaussian (kernel fusion, memory transfer overlap, launch configuration sweep).
 
 ## 14. Reproducibility and Evidence Index
 
 - Build configuration: Makefile
 - Benchmark automation: run_benchmarks.sh
-- Sobel results: images/results_table_sobel.csv
-- Gaussian results: images/results_table_gaussian.csv
-- Combined results: images/results_table_combined.csv
+- Sobel End-to-End results: images/results/results_sobel_end_to_end.csv
+- Sobel Compute-Only results: images/results/results_sobel_compute_stage.csv
+- Gaussian End-to-End results: images/results/results_gaussian_end_to_end.csv
+- Gaussian Compute-Only results: images/results/results_gaussian_compute_stage.csv
+- Combined results: images/results/results_combined.csv
 - Sobel implementations: src/*sobel*
 - Gaussian implementations: src/*gaussian*
 
 ## 15. Conclusion
 
-The project now provides a complete comparative framework for Sobel edge detection and Gaussian blur across serial, OpenMP, MPI, CUDA naive, and CUDA optimized backends. The benchmark flow is automated and reproducible, and current results show that the best-performing approach depends on filter characteristics and workload size. The next major improvement is stronger experimental methodology through repeated runs, expanded workloads, and statistical reporting.
+The project now provides a comparative framework that explicitly separates:
+
+1. End-to-End timing (full workflow)
+2. Compute-Only timing (filter stage)
+3. Small and Large workload behavior
+
+Current results show both directions:
+
+1. CPU/OpenMP outperform GPU for small workloads and for Gaussian in this snapshot.
+2. GPU outperforms CPU strongly for Sobel on large workload in End-to-End timing.
+
+This directly demonstrates that CPU vs GPU advantage is workload- and metric-dependent, and the updated benchmark strategy captures that distinction clearly.
+
+## 16. Visualization Appendix
+
+The following charts are generated from images/results/results_combined.csv using:
+
+```bash
+python3 Documentation/generate_plots.py
+```
+
+### 16.1 Sobel End-to-End Speedup
+
+![Sobel End-to-End Speedup](sobel_end_to_end_speedup.svg)
+
+### 16.2 Sobel Compute-Only Speedup
+
+![Sobel Compute-Only Speedup](sobel_compute_only_speedup.svg)
+
+### 16.3 Gaussian End-to-End Speedup
+
+![Gaussian End-to-End Speedup](gaussian_end_to_end_speedup.svg)
+
+### 16.4 Gaussian Compute-Only Speedup
+
+![Gaussian Compute-Only Speedup](gaussian_compute_only_speedup.svg)
+
+### 16.5 Best Backend Summary
+
+![Best Backend Summary](benchmark_summary.svg)

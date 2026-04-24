@@ -1,0 +1,15 @@
+Sample,Input,Version,Resources,Time,Speedup
+Small,images/original/200_s.gif,Serial,1 CPU,0.001380,1.0000
+Small,images/original/200_s.gif,OpenMP,2 threads,0.001307,1.0559
+Small,images/original/200_s.gif,OpenMP,4 threads,0.001172,1.1775
+Small,images/original/200_s.gif,OpenMP,8 threads,0.001078,1.2801
+Small,images/original/200_s.gif,MPI,N/A,N/A,N/A
+Small,images/original/200_s.gif,CUDA naive,GPU,0.106682,0.0129
+Small,images/original/200_s.gif,CUDA optimized,GPU,0.087293,0.0158
+Large,images/original/Mandelbrot-large.gif,Serial,1 CPU,0.145766,1.0000
+Large,images/original/Mandelbrot-large.gif,OpenMP,2 threads,0.186618,0.7811
+Large,images/original/Mandelbrot-large.gif,OpenMP,4 threads,0.107359,1.3577
+Large,images/original/Mandelbrot-large.gif,OpenMP,8 threads,0.084597,1.7231
+Large,images/original/Mandelbrot-large.gif,MPI,N/A,N/A,N/A
+Large,images/original/Mandelbrot-large.gif,CUDA naive,GPU,0.149341,0.9761
+Large,images/original/Mandelbrot-large.gif,CUDA optimized,GPU,0.145286,1.0033
